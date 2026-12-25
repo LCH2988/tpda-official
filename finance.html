@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>捐款回報與電子憑證平台｜社團法人台灣帕金森病友權益促進會 (TPDA)</title>
+  <meta name="description" content="社團法人台灣帕金森病友權益促進會線上捐款回報、個人電子收據查詢與 A4 列印、志工支出憑證黏存單產生器與管理員核帳後台。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner no-print">
+      <div class="container">
+        <span class="section-kicker">公開透明・電子收據與核銷平台</span>
+        <h1>每一份支持，都是我們不曾放棄的力量</h1>
+        <p>第一銀行三重埔分行（代碼 007）帳號 <strong class="mono">211-1015-0402</strong>｜統一編號 <strong class="mono">85202581</strong>｜電子發票愛心碼 <strong class="mono">8730</strong></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack-md">
+        <div class="tabs no-print" role="tablist" aria-label="財務與憑證功能分頁">
+          <button type="button" class="tab-btn is-active" data-fin-tab="donate" role="tab" aria-selected="true">捐款／會費回報</button>
+          <button type="button" class="tab-btn" data-fin-tab="member" role="tab" aria-selected="false">個人收據查詢</button>
+          <button type="button" class="tab-btn" data-fin-tab="voucher" role="tab" aria-selected="false">支出憑證黏存單</button>
+          <button type="button" class="tab-btn" data-fin-tab="admin" role="tab" aria-selected="false">管理審核後台</button>
+        </div>
+
+        <!-- Tab 1: Donation Report -->
+        <div id="panel-donate" class="grid-2" style="align-items:start;">
+          <article class="card stack-md">
+            <div>
+              <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">捐款／會費匯款回報單</h2>
+              <p class="muted" style="margin:0.35rem 0 0; font-size:0.92rem;">匯款完成後請填寫帳號後五碼，協會對帳確認後即開立可抵稅正式電子收據。</p>
+            </div>
+            <form id="donation-form" class="form-grid">
+              <div class="field">
+                <label for="dn-name">匯款人姓名 *</label>
+                <input id="dn-name" type="text" class="input" required placeholder="請輸入姓名">
+              </div>
+              <div class="field">
+                <label for="dn-phone">聯絡電話 *</label>
+                <input id="dn-phone" type="tel" class="input" required placeholder="09xx-xxx-xxx">
+              </div>
+              <div class="field">
+                <label for="dn-category">款項類別 *</label>
+                <select id="dn-category" class="select">
+                  <option value="一般捐款">4201 一般愛心捐款</option>
+                  <option value="專案捐款">4202 專案捐款（復健／急難）</option>
+                  <option value="入會費">4101 會員入會費（NT$ 500）</option>
+                  <option value="常年會費">4102 常年會費（NT$ 1,000）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dn-amount">匯款金額 (新台幣) *</label>
+                <input id="dn-amount" type="number" class="input" min="100" step="100" value="1000" required>
+              </div>
+              <div class="field">
+                <label for="dn-date">匯款日期 *</label>
+                <input id="dn-date" type="date" class="input" required>
+              </div>
+              <div class="field">
+                <label for="dn-last5">匯出帳號後五碼 *</label>
+                <input id="dn-last5" type="text" class="input mono" maxlength="5" pattern="[0-9]{5}" required placeholder="例如：12345">
+              </div>
+              <div class="field">
+                <label for="dn-title">收據抬頭（同姓名可留空）</label>
+                <input id="dn-title" type="text" class="input" placeholder="個人姓名或公司名稱">
+              </div>
+              <div class="field">
+                <label for="dn-taxid">身分證字號或統一編號（抵稅用）</label>
+                <input id="dn-taxid" type="text" class="input mono" placeholder="選填">
+              </div>
+              <div class="field field-full">
+                <label for="dn-email">電子信箱（供會員查詢與收據通知）</label>
+                <input id="dn-email" type="email" class="input" placeholder="example@gmail.com">
+              </div>
+              <div class="field field-full">
+                <label for="dn-note">備註</label>
+                <input id="dn-note" type="text" class="input" placeholder="如為多名會員合匯請註明名單">
+              </div>
+              <div class="field field-full">
+                <button type="submit" class="btn btn-accent btn-block">送出匯款回報</button>
+              </div>
+            </form>
+          </article>
+
+          <aside class="card stack-md">
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">官方指定匯款帳號</h3>
+            <div style="padding:1rem; background:var(--bg-sand); border-radius:var(--radius-sm);" class="stack-sm">
+              <div><strong>戶名：</strong>社團法人台灣帕金森病友權益促進會</div>
+              <div><strong>銀行：</strong>第一銀行 三重埔分行（代碼 007）</div>
+              <div><strong>帳號：</strong><span class="mono" style="font-size:1.25rem; font-weight:700; color:var(--forest-900);">211-1015-0402</span></div>
+              <div><strong>統一編號：</strong><span class="mono">85202581</span>｜<strong>立案字號：</strong>1080027359</div>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-outline btn-sm" id="fin-copy-bank">複製匯款帳號</button>
+              <button type="button" class="btn btn-outline btn-sm" id="fin-copy-love">複製愛心碼 8730</button>
+            </div>
+            <div style="padding:1rem; background:var(--bg-sage); border-radius:var(--radius-sm); font-size:0.9rem;">
+              <strong>提醒：</strong>依據所得稅法規定，對合法立案公益社團法人之捐款，可憑本會正式收據申報綜合所得稅列舉扣除。
+            </div>
+          </aside>
+        </div>
+
+        <!-- Tab 2: Member Receipt Query -->
+        <div id="panel-member" class="hidden stack-md">
+          <article class="card no-print">
+            <h2 style="margin:0 0 0.75rem; font-family:var(--font-serif); color:var(--forest-900);">個人捐款與電子收據查詢</h2>
+            <form id="receipt-query-form" class="row-wrap">
+              <input id="rq-contact" type="text" class="input" style="max-width:260px;" placeholder="輸入姓名、電話或 Email">
+              <input id="rq-last5" type="text" class="input mono" style="max-width:180px;" maxlength="5" placeholder="帳號後五碼（選填）">
+              <button type="submit" class="btn btn-primary">查詢我的收據</button>
+              <button type="button" id="btn-show-all-local" class="btn btn-soft">顯示本機全部範例／紀錄</button>
+            </form>
+          </article>
+
+          <div class="table-wrap no-print">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>收據編號</th>
+                  <th>日期</th>
+                  <th>抬頭</th>
+                  <th>項目</th>
+                  <th>金額</th>
+                  <th>狀態</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="receipt-table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="receipt-preview-area" class="hidden stack-sm">
+            <div class="row-between no-print">
+              <h3 style="margin:0; font-family:var(--font-serif);">A4 正式收據預覽</h3>
+              <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">列印／另存 A4 PDF</button>
+            </div>
+            <div id="receipt-a4-mount"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Expenditure Voucher Generator -->
+        <div id="panel-voucher" class="hidden stack-md">
+          <div class="grid-2" style="align-items:start;">
+            <article class="card no-print stack-sm">
+              <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">支出憑證黏存單填寫</h2>
+              <p class="muted" style="margin:0; font-size:0.9rem;">請確認發票抬頭為「社團法人台灣帕金森病友權益促進會」，統一編號 <strong class="mono">85202581</strong>。</p>
+              <form id="voucher-form" class="form-grid">
+                <div class="field">
+                  <label for="vc-applicant">申請人（經手人）*</label>
+                  <input id="vc-applicant" type="text" class="input" required placeholder="請輸入姓名">
+                </div>
+                <div class="field">
+                  <label for="vc-date">憑證日期 *</label>
+                  <input id="vc-date" type="date" class="input" required>
+                </div>
+                <div class="field">
+                  <label for="vc-category">會計科目 *</label>
+                  <select id="vc-category" class="select">
+                    <option value="5101 活動場地與茶水費">5101 活動場地與茶水費</option>
+                    <option value="5102 講師鐘點與車馬費">5102 講師鐘點與車馬費</option>
+                    <option value="5201 病友急難救助與補助">5201 病友急難救助與補助</option>
+                    <option value="5301 文具印刷與郵電費">5301 文具印刷與郵電費</option>
+                    <option value="5302 志工保險與誤餐費">5302 志工保險與誤餐費</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="vc-amount">請款金額 (新台幣) *</label>
+                  <input id="vc-amount" type="number" class="input" min="1" value="1500" required>
+                </div>
+                <div class="field field-full">
+                  <label for="vc-item">用途與事由說明 *</label>
+                  <input id="vc-item" type="text" class="input" required placeholder="例如：12/27 大安森林公園健走活動礦泉水與遮陽帽採購">
+                </div>
+                <div class="field field-full">
+                  <label for="vc-bank">撥款帳戶資訊（銀行代碼＋帳號）</label>
+                  <input id="vc-bank" type="text" class="input" placeholder="例如：007 第一銀行 211-xxxx-xxxx">
+                </div>
+                <div class="field field-full">
+                  <label for="vc-file">上傳發票或收據照片（將自動嵌入右側黏存區）</label>
+                  <input id="vc-file" type="file" accept="image/*" class="input">
+                </div>
+                <div class="field field-full row-wrap">
+                  <button type="submit" class="btn btn-primary">送出請款並更新黏存單</button>
+                  <button type="button" id="btn-print-voucher" class="btn btn-outline">列印／另存 A4 PDF</button>
+                </div>
+              </form>
+            </article>
+
+            <div>
+              <div id="voucher-a4-mount"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Admin Review -->
+        <div id="panel-admin" class="hidden stack-md no-print">
+          <article id="admin-lock-box" class="card stack-sm" style="max-width:480px;">
+            <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">財務管理員審核驗證</h2>
+            <p class="muted" style="margin:0; font-size:0.9rem;">請輸入管理通關碼（預設測試碼 <span class="mono">8730</span> 或後端設定之通關碼），即可核對入帳並簽發正式收據。</p>
+            <form id="admin-unlock-form" class="row-wrap">
+              <input id="admin-passcode" type="password" class="input" style="flex:1;" required placeholder="請輸入管理密碼">
+              <button type="submit" class="btn btn-primary">解鎖後台</button>
+            </form>
+          </article>
+
+          <div id="admin-panel-box" class="hidden stack-md">
+            <div class="row-between">
+              <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">捐款與會費入帳審核清單</h2>
+              <button type="button" id="btn-admin-lock" class="btn btn-soft btn-sm">鎖定後台</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>姓名／抬頭</th>
+                    <th>類別</th>
+                    <th>金額</th>
+                    <th>後五碼</th>
+                    <th>狀態</th>
+                    <th>審核操作</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/finance.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活動報名中心｜社團法人台灣帕金森病友權益促進會 (TPDA)</title>
+  <meta name="description" content="台灣帕金森病友權益促進會近期活動線上報名：北中南東病友健走、DBS 深腦刺激術照護講座、吞嚥與語言復健團體課，支援家屬代辦長輩報名與無障礙需求備註。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container row-between">
+        <div>
+          <span class="section-kicker">走出家門・把每一步過成喜歡的樣子</span>
+          <h1>近期活動線上報名中心</h1>
+          <p>整合健走聯誼、專科醫療講座與語言復健團體課。支援病友本人與家屬代辦長輩報名，並可預先填寫輪椅席位與飲食需求。</p>
+        </div>
+        <div class="row-wrap">
+          <button type="button" id="btn-add-event" class="btn btn-outline">幹部新增活動</button>
+          <button type="button" id="btn-export-regs" class="btn btn-soft">匯出報名清冊 CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack-md">
+        <div class="tabs" id="events-filter-tabs" role="tablist" aria-label="活動篩選">
+          <button type="button" class="tab-btn is-active" data-evt-filter="全部">全部活動</button>
+          <button type="button" class="tab-btn" data-evt-filter="開放報名">開放報名中</button>
+          <button type="button" class="tab-btn" data-evt-filter="北區">北區活動</button>
+          <button type="button" class="tab-btn" data-evt-filter="中區">中區活動</button>
+        </div>
+
+        <div id="events-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <span class="section-kicker">公開核對清冊（已自動遮罩個資）</span>
+            <h2 class="section-title" style="font-size:1.6rem;">近期活動報名紀錄</h2>
+          </div>
+          <span id="reg-count-pill" class="tag">共 0 筆</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>報名時間</th>
+                <th>活動名稱</th>
+                <th>參加者</th>
+                <th>聯絡電話</th>
+                <th>身分／飲食／無障礙備註</th>
+              </tr>
+            </thead>
+            <tbody id="regs-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社團法人台灣帕金森病友權益促進會 (TPDA)｜陽光園地官方網站</title>
+  <meta name="description" content="社團法人台灣帕金森病友權益促進會（tpda.org.tw）官方網站：慢，但不停。整合認識帕金森白話衛教、每日活力打卡、四大居家復健工具、北中南東健走活動、好人幫志工與捐款電子憑證服務。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow">社團法人台灣帕金森病友權益促進會・TPDA</p>
+            <h1 class="hero-title">慢，但不停。<br>今天一起走出家門，擁抱陽光。</h1>
+            <p class="hero-lead">
+              我們是一群彼此扶持的帕友與家屬，在震顫與僵硬的日子裡用溫暖互相照亮。從日常居家復健、無障礙公園健走、醫療福利倡議到透明電子收據，陪您走穩每一步。
+            </p>
+            <div class="hero-cta-row">
+              <a href="#checkin" class="btn btn-accent" id="hero-cta-checkin">今日活力打卡</a>
+              <a href="events.html" class="btn btn-primary" id="hero-cta-events">報名近期活動</a>
+              <a href="finance.html" class="btn btn-outline" id="hero-cta-finance">捐款與收據查詢</a>
+            </div>
+            <div class="hero-stat-strip">
+              <div>
+                <div class="stat-value">4 大分區</div>
+                <div class="stat-label">北中南東無障礙健走團</div>
+              </div>
+              <div>
+                <div class="stat-value">DBS 健保</div>
+                <div class="stat-label">成功倡議深腦刺激給付</div>
+              </div>
+              <div>
+                <div class="stat-value">愛心碼 8730</div>
+                <div class="stat-label">電子發票捐贈支持病友</div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-media" style="margin:0;">
+            <img src="assets/hero-sunlight.jpg" alt="台灣帕金森病友與家屬在陽光灑落的公園林蔭步道中微笑同行健走" width="1280" height="720">
+            <figcaption class="hero-media-caption">
+              <span><strong>本週六 08:30</strong> 大安森林公園無障礙陽光健走</span>
+              <a href="events.html" style="color:var(--forest-700); font-weight:700;">查看活動詳情 →</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 4 Direct User Goals -->
+        <div class="quick-goals" aria-label="快速功能入口">
+          <a href="#checkin" class="goal-card">
+            <span class="tag tag-warm">每日習慣</span>
+            <span class="goal-title">我想動一動</span>
+            <p class="goal-desc">點一下完成今日活力打卡，打開居家練功房跟練發聲與節拍步態。</p>
+          </a>
+          <a href="events.html" class="goal-card">
+            <span class="tag">走出家門</span>
+            <span class="goal-title">我想出去走走</span>
+            <p class="goal-desc">報名北中南東無障礙公園健走、醫療講座與吞嚥復健課程。</p>
+          </a>
+          <a href="#forum" class="goal-card">
+            <span class="tag">溫暖陪伴</span>
+            <span class="goal-title">我想找人聊聊</span>
+            <p class="goal-desc">閱讀惠子的慢活微光，或在病友論壇交流用藥心得與日常智慧。</p>
+          </a>
+          <a href="#rights" class="goal-card">
+            <span class="tag">權益守護</span>
+            <span class="goal-title">我想查福利補助</span>
+            <p class="goal-desc">一分鐘自我檢測，整理您可申請的長照 1966、輔具與健保資源。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- News, Education & Specialist Columns (Synced from Drive Sheets) -->
+    <section id="news-edu" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">資訊與白話衛教</span>
+            <h2 class="section-title">最新動態、帕金森衛教與專欄</h2>
+            <p class="section-desc">彙整協會最新公告、醫療團隊白話衛教與物理／語言／營養治療師實務建議，點擊即可放大閱讀。</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="資訊分類切換" style="margin-bottom:0;">
+            <button type="button" class="tab-btn is-active" data-info-tab="announcements" role="tab" aria-selected="true">最新動態</button>
+            <button type="button" class="tab-btn" data-info-tab="education" role="tab" aria-selected="false">帕金森微衛教</button>
+            <button type="button" class="tab-btn" data-info-tab="columns" role="tab" aria-selected="false">治療師專欄</button>
+          </div>
+        </div>
+        <div id="info-cards-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Daily Check-in & Regional Accessible Walks -->
+    <section id="checkin" class="section section-alt">
+      <div class="container stack-md">
+        <div class="checkin-banner">
+          <div class="stack-sm">
+            <span style="font-size:0.85rem; letter-spacing:0.12em; color:#ffd59e; font-weight:700;">活力打卡與揪團復健</span>
+            <h2 style="margin:0; font-family:var(--font-serif); font-size:clamp(1.6rem,3vw,2.15rem); color:#fff;">
+              每天動一動，身體更輕鬆！
+            </h2>
+            <p style="margin:0;">記錄今天完成的運動，和全台帕友一起累積陽光能量。資料將同步至協會雲端紀錄。</p>
+            <div class="row-wrap" style="padding-top:0.5rem;">
+              <input id="checkin-name" type="text" class="input" placeholder="您的稱呼（例如：大安王伯伯）" style="max-width:220px; color:var(--ink-900);" aria-label="打卡稱呼">
+              <select id="checkin-sport" class="select" style="max-width:200px; color:var(--ink-900);" aria-label="今日運動項目">
+                <option value="公園健走">公園健走</option>
+                <option value="居家伸展操">居家伸展操</option>
+                <option value="太極平衡練">太極平衡練</option>
+                <option value="大聲發聲練習">大聲發聲練習</option>
+                <option value="桌球／手搖車">桌球／手搖車</option>
+              </select>
+              <button type="button" id="btn-do-checkin" class="btn btn-accent">點我今日打卡</button>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.18); border-radius:var(--radius-md); padding:1.35rem;">
+            <div style="font-size:0.88rem; color:rgba(255,255,255,0.8);">全台帕友今日累積陽光打卡</div>
+            <div class="checkin-counter" id="checkin-total-count">128 人次</div>
+            <div id="checkin-personal-streak" style="margin-top:0.55rem; font-size:0.92rem; color:#ffd59e; font-weight:600;">
+              您本機已累積打卡 0 天・今天就開始第一步！
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:2.25rem; margin-bottom:1rem;">
+          <div>
+            <span class="section-kicker">北・中・南・東分區精選</span>
+            <h3 class="section-title" style="font-size:1.55rem;">無障礙公園健走與太極聚會</h3>
+          </div>
+          <a href="events.html" class="btn btn-outline btn-sm">查看完整活動行事曆 →</a>
+        </div>
+        <div id="walks-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- 4 Daily Home Rehab Tools -->
+    <section id="toolkit" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">居家練功房</span>
+            <h2 class="section-title">四大日常復健互動工具</h2>
+            <p class="section-desc">專為帕友設計的免安裝線上練習工具：練發聲音量、解除步態凍結、維持手指靈活，並可匯出用藥開關日誌供回診使用。</p>
+          </div>
+          <button type="button" id="btn-stop-all-tools" class="btn btn-soft btn-sm">全部停止</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Tool 1: Voice Volume (LSVT LOUD) -->
+          <article class="card stack-sm">
+            <div class="row-between">
+              <span class="tag">工具一・語言吞嚥</span>
+              <span id="voice-status" class="muted" style="font-size:0.86rem;">待機中</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">大聲量發聲練習（LSVT 概念）</h3>
+            <p class="muted" style="margin:0; font-size:0.93rem;">
+              深吸一口氣，對著麥克風穩定發出宏亮的「啊——」長音，讓音量條突破綠色目標線（70%）。
+            </p>
+            <div class="meter-track" aria-label="目前發聲音量">
+              <div id="voice-meter-fill" class="meter-fill"></div>
+            </div>
+            <div class="row-between" style="font-size:0.9rem;">
+              <span>目前音量：<strong id="voice-level-text">0%</strong></span>
+              <span>今日達標次數：<strong id="voice-hits-text">0 次</strong></span>
+            </div>
+            <div class="row-wrap">
+              <button type="button" id="btn-voice-toggle" class="btn btn-primary btn-sm">啟動麥克風偵測</button>
+              <button type="button" id="btn-voice-demo" class="btn btn-soft btn-sm">無麥克風模擬示範</button>
+            </div>
+          </article>
+
+          <!-- Tool 2: Step Metronome -->
+          <article class="card stack-sm">
+            <div class="row-between">
+              <span class="tag">工具二・解除凍步</span>
+              <span class="mono" style="font-weight:700; color:var(--forest-700);"><span id="bpm-display">90</span> BPM</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">步態節拍器（聽覺與視覺引導）</h3>
+            <p class="muted" style="margin:0; font-size:0.93rem;">
+              跟著清脆的「左、右」節奏聲跨步，透過規律外在提示協助大腦跨越起步凍結。
+            </p>
+            <div class="step-indicator" aria-live="polite">
+              <div id="step-left" class="step-foot">左腳 跨出</div>
+              <div id="step-right" class="step-foot">右腳 跨出</div>
+            </div>
+            <div class="field">
+              <label for="bpm-slider">調整步伐速度（60 慢步 ～ 120 健走）</label>
+              <input id="bpm-slider" type="range" min="60" max="120" step="5" value="90">
+            </div>
+            <div class="row-wrap">
+              <button type="button" id="btn-step-toggle" class="btn btn-primary btn-sm">開始節拍引導</button>
+            </div>
+          </article>
+
+          <!-- Tool 3: Finger Coordination -->
+          <article class="card stack-sm">
+            <div class="row-between">
+              <span class="tag">工具三・手部靈活</span>
+              <span id="finger-timer" class="mono" style="font-weight:700;">30 秒</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">左右手交替協調點擊練習</h3>
+            <p class="muted" style="margin:0; font-size:0.93rem;">
+              依橘色高亮提示，交替點擊「左手」與「右手」大按鈕，訓練動作流暢度與節奏感。
+            </p>
+            <div class="finger-pad">
+              <button type="button" id="btn-finger-left" class="finger-btn" disabled>左手點擊</button>
+              <button type="button" id="btn-finger-right" class="finger-btn" disabled>右手點擊</button>
+            </div>
+            <div class="row-between" style="font-size:0.92rem;">
+              <span>完成次數：<strong id="finger-score">0</strong> 下</span>
+              <button type="button" id="btn-finger-start" class="btn btn-accent btn-sm">開始 30 秒挑戰</button>
+            </div>
+          </article>
+
+          <!-- Tool 4: Medication On/Off Health Log -->
+          <article class="card stack-sm">
+            <div class="row-between">
+              <span class="tag">工具四・回診溝通</span>
+              <button type="button" id="btn-copy-health" class="btn btn-soft btn-sm">複製回診摘要</button>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">健康順暢度與用藥開關日誌</h3>
+            <form id="health-log-form" class="form-grid">
+              <div class="field">
+                <label for="hl-state">目前身體狀態</label>
+                <select id="hl-state" class="select">
+                  <option value="順暢 (On 期)">順暢 (On 期)</option>
+                  <option value="略微僵硬 (藥效漸退)">略微僵硬 (藥效漸退)</option>
+                  <option value="凍結／明顯震顫 (Off 期)">凍結／明顯震顫 (Off 期)</option>
+                  <option value="出現不自主異動">出現不自主異動</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hl-time">服藥／紀錄時間</label>
+                <input id="hl-time" type="time" class="input" required>
+              </div>
+              <div class="field field-full">
+                <label for="hl-note">備註（例如：飯前服藥、散步 20 分鐘、睡眠品質）</label>
+                <input id="hl-note" type="text" class="input" placeholder="簡短記錄狀況供醫師參考">
+              </div>
+              <div class="field field-full">
+                <button type="submit" class="btn btn-primary btn-sm">儲存今日紀錄</button>
+              </div>
+            </form>
+            <div id="health-logs-list" class="stack-sm" style="max-height:160px; overflow-y:auto;"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Huizi Story Column & Forum -->
+    <section id="huizi" class="section section-sage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">病友生命故事</span>
+            <h2 class="section-title">【惠子的慢活微光】專欄</h2>
+            <p class="section-desc">記錄與帕金森共處的日常風景、挫折與勇氣，歡迎病友與照顧者一同投稿分享心情。</p>
+          </div>
+          <button type="button" id="btn-open-huizi-editor" class="btn btn-primary btn-sm">投稿我的慢活故事</button>
+        </div>
+        <div id="huizi-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Community Forum -->
+    <section id="forum" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">說出來心就寬了</span>
+            <h2 class="section-title">病友互助論壇園區</h2>
+            <p class="section-desc">分享運動心得、用藥經驗與照護小撇步，彼此加油打氣。</p>
+          </div>
+          <div class="tabs" id="forum-filter-tabs" style="margin-bottom:0;">
+            <button type="button" class="tab-btn is-active" data-forum-cat="全部">全部</button>
+            <button type="button" class="tab-btn" data-forum-cat="運動復健">運動復健</button>
+            <button type="button" class="tab-btn" data-forum-cat="用藥經驗">用藥經驗</button>
+            <button type="button" class="tab-btn" data-forum-cat="居家照護">居家照護</button>
+            <button type="button" class="tab-btn" data-forum-cat="權益補助">權益補助</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div id="forum-list" class="stack-md"></div>
+
+          <article class="card">
+            <h3 style="margin:0 0 0.75rem; font-family:var(--font-serif); color:var(--forest-900);">發表陽光心情或提問</h3>
+            <form id="forum-form" class="stack-sm">
+              <div class="field">
+                <label for="frm-author">您的暱稱 *</label>
+                <input id="frm-author" type="text" class="input" required placeholder="例如：三重陳大哥">
+              </div>
+              <div class="field">
+                <label for="frm-cat">主題分類</label>
+                <select id="frm-cat" class="select">
+                  <option value="運動復健">運動復健</option>
+                  <option value="用藥經驗">用藥經驗</option>
+                  <option value="居家照護">居家照護</option>
+                  <option value="權益補助">權益補助</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="frm-title">標題 *</label>
+                <input id="frm-title" type="text" class="input" required placeholder="一句話說明想分享或詢問的事">
+              </div>
+              <div class="field">
+                <label for="frm-content">內容 *</label>
+                <textarea id="frm-content" class="textarea" required placeholder="寫下今天的心情、運動小成果或照護提問..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent btn-block">送出貼文並同步雲端</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welfare Rights Self-Check & SOS Card -->
+    <section id="rights" class="section section-alt">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;">
+          <article class="card stack-md">
+            <div>
+              <span class="section-kicker">權益守護</span>
+              <h2 class="section-title" style="font-size:1.65rem;">權益與福利一分鐘自我檢測</h2>
+              <p class="muted" style="margin:0.4rem 0 0;">勾選符合目前狀況的項目，系統立即為您整理可申請的政府補助與協會資源。</p>
+            </div>
+            <form id="welfare-form" class="stack-sm">
+              <label class="row-wrap" style="padding:0.65rem; background:var(--bg-canvas); border-radius:var(--radius-sm); cursor:pointer;">
+                <input type="checkbox" name="wf" value="ltc">
+                <span>年滿 65 歲以上，或持有身心障礙證明且有日常照護／外出復能需求</span>
+              </label>
+              <label class="row-wrap" style="padding:0.65rem; background:var(--bg-canvas); border-radius:var(--radius-sm); cursor:pointer;">
+                <input type="checkbox" name="wf" value="assistive">
+                <span>需要助行器、防滑扶手、輪椅或居家無障礙改善</span>
+              </label>
+              <label class="row-wrap" style="padding:0.65rem; background:var(--bg-canvas); border-radius:var(--radius-sm); cursor:pointer;">
+                <input type="checkbox" name="wf" value="dbs">
+                <span>服藥波動明顯，正與主治醫師評估深腦刺激術 (DBS)</span>
+              </label>
+              <label class="row-wrap" style="padding:0.65rem; background:var(--bg-canvas); border-radius:var(--radius-sm); cursor:pointer;">
+                <input type="checkbox" name="wf" value="emergency">
+                <span>家庭遭遇經濟困難，需要急難救助或就醫交通協助</span>
+              </label>
+              <button type="submit" class="btn btn-primary btn-block">立即產出我的專屬福利清單</button>
+            </form>
+            <div id="welfare-result" class="hidden stack-sm" style="padding:1rem; background:var(--bg-sage); border-radius:var(--radius-sm);"></div>
+          </article>
+
+          <!-- SOS Friendly Card -->
+          <article id="sos-card" class="sos-card stack-sm">
+            <span class="tag tag-warm">外出必備・友善協助卡</span>
+            <h2 class="section-title" style="font-size:1.6rem;">SOS 外出緊急協助卡</h2>
+            <p class="sos-quote">
+              「我有帕金森氏症，現在步態較僵硬或需要稍作休息，請給我一點時間，不要用力拉扯我的手臂，謝謝您的體諒！」
+            </p>
+            <div class="field">
+              <label for="sos-contact-input">設定我的緊急聯絡人（儲存在本機，離線也可顯示）</label>
+              <div class="row-wrap">
+                <input id="sos-contact-input" type="text" class="input" style="flex:1;" placeholder="例如：家屬王小姐 0912-345-678">
+                <button type="button" id="btn-save-sos" class="btn btn-outline btn-sm">儲存</button>
+              </div>
+            </div>
+            <div id="sos-contact-display" style="font-weight:700; color:var(--forest-900); font-size:1.05rem;"></div>
+            <div class="row-wrap" style="padding-top:0.5rem;">
+              <button type="button" id="btn-sos-alarm" class="btn btn-danger">發出柔和求助提示音</button>
+              <button type="button" id="btn-sos-fullscreen" class="btn btn-outline">放大全螢幕出示</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Donation -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">支援我們・讓愛無限延續</span>
+            <h2 class="section-title">愛心捐款與發票捐贈</h2>
+            <p class="section-desc">每一筆善款皆專款用於病友關懷訪視、復健課程、弱勢家庭急難救助與醫療權益倡議，並開立可抵稅正式收據。</p>
+          </div>
+          <a href="finance.html" class="btn btn-accent">前往線上捐款回報與收據下載 →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card stack-sm">
+            <span class="tag tag-warm">銀行匯款／ATM 轉帳</span>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">第一銀行 三重埔分行</h3>
+            <p class="muted" style="margin:0; font-size:0.9rem;">銀行代碼：007｜統一編號：85202581</p>
+            <div class="mono" style="font-size:1.35rem; font-weight:700; color:var(--forest-900); letter-spacing:0.04em;">
+              211-1015-0402
+            </div>
+            <p style="margin:0; font-size:0.9rem;">戶名：社團法人台灣帕金森病友權益促進會</p>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-bank">一鍵複製匯款帳號</button>
+          </article>
+
+          <article class="card stack-sm">
+            <span class="tag">消費順手做公益</span>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">電子發票愛心碼</h3>
+            <div class="mono" style="font-size:2.2rem; font-weight:700; color:var(--sun-600); letter-spacing:0.12em;">
+              8730
+            </div>
+            <p class="muted" style="margin:0; font-size:0.92rem;">結帳時向店員口述「愛心碼 8730」，即可將發票愛心捐贈給帕金森病友。</p>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-lovecode">複製愛心碼 8730</button>
+          </article>
+
+          <article class="card stack-sm">
+            <span class="tag tag-neutral">加入會員與志工</span>
+            <h3 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">會費標準與線上憑證</h3>
+            <ul style="margin:0; padding-left:1.2rem; font-size:0.94rem;">
+              <li>入會費：NT$ 500（首次入會繳納）</li>
+              <li>常年會費：NT$ 1,000／年</li>
+              <li>線上填寫匯款後五碼，核帳後即可於官網下載 A4 正式收據</li>
+            </ul>
+            <div class="row-wrap" style="margin-top:auto;">
+              <a href="finance.html" class="btn btn-primary btn-sm">捐款回報／查收據</a>
+              <a href="volunteer.html" class="btn btn-soft btn-sm">加入好人幫志工</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

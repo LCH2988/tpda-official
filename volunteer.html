@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>好人幫志工園區｜社團法人台灣帕金森病友權益促進會 (TPDA)</title>
+  <meta name="description" content="台灣帕金森病友權益促進會好人幫志工隊（核備文號：中市衛企字第 1150022440 號）：活動排班認領、志工服務時數登錄、主管機關合規報表匯出與服務時數證明書列印。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner no-print">
+      <div class="container row-between">
+        <div>
+          <span class="section-kicker">好人幫志工隊・核備文號：中市衛企字第 1150022440 號</span>
+          <h1>用一份溫暖陪伴，陪彼此走得更遠</h1>
+          <p>歡迎病友家屬與熱心社會大眾認領近期健走與講座排班，系統自動累計志工服務時數，並支援匯出衛福部與台中市衛生局合規報表。</p>
+        </div>
+        <div class="row-wrap">
+          <button type="button" id="btn-export-mohw" class="btn btn-outline btn-sm">匯出衛福部批次 CSV</button>
+          <button type="button" id="btn-export-taichung" class="btn btn-outline btn-sm">匯出中市衛生局季報 CSV</button>
+          <button type="button" id="btn-open-cert" class="btn btn-primary btn-sm">列印志工時數證明書</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="container stack-md">
+        <div class="section-head" style="margin-bottom:0;">
+          <div>
+            <span class="section-kicker">近期服務機會</span>
+            <h2 class="section-title" style="font-size:1.65rem;">活動志工排班認領</h2>
+          </div>
+          <input id="vol-quick-name" type="text" class="input" style="max-width:240px;" placeholder="輸入您的志工姓名以快速認領">
+        </div>
+        <div id="shifts-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt no-print">
+      <div class="container grid-2" style="align-items:start;">
+        <article class="card stack-sm">
+          <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">服務時數自助登錄</h2>
+          <form id="hours-form" class="form-grid">
+            <div class="field">
+              <label for="vh-name">志工姓名 *</label>
+              <input id="vh-name" type="text" class="input" required placeholder="請輸入真實姓名">
+            </div>
+            <div class="field">
+              <label for="vh-date">服務日期 *</label>
+              <input id="vh-date" type="date" class="input" required>
+            </div>
+            <div class="field">
+              <label for="vh-hours">服務時數 (小時) *</label>
+              <input id="vh-hours" type="number" class="input" min="0.5" max="12" step="0.5" value="3" required>
+            </div>
+            <div class="field">
+              <label for="vh-type">服務項目</label>
+              <select id="vh-type" class="select">
+                <option value="病友健走陪伴與引導">病友健走陪伴與引導</option>
+                <option value="醫療講座報到與輪椅協助">醫療講座報到與輪椅協助</option>
+                <option value="電話關懷與家訪陪伴">電話關懷與家訪陪伴</option>
+                <option value="會務行政與影音紀錄">會務行政與影音紀錄</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="vh-note">服務心得或備註</label>
+              <input id="vh-note" type="text" class="input" placeholder="選填">
+            </div>
+            <div class="field field-full">
+              <button type="submit" class="btn btn-accent btn-block">登錄志工服務時數</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card stack-sm">
+          <div class="row-between">
+            <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">近期服務時數紀錄</h2>
+            <span id="total-hours-badge" class="tag">累計 0 小時</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:460px;">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>志工</th>
+                  <th>服務項目</th>
+                  <th>時數</th>
+                </tr>
+              </thead>
+              <tbody id="hours-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cert-section" class="section hidden">
+      <div class="container stack-sm">
+        <div class="row-between no-print">
+          <h2 style="margin:0; font-family:var(--font-serif);">A4 志工服務時數證明書預覽</h2>
+          <div class="row-wrap">
+            <button type="button" id="btn-print-cert" class="btn btn-primary btn-sm">列印／另存 A4 PDF</button>
+            <button type="button" id="btn-close-cert" class="btn btn-soft btn-sm">收合預覽</button>
+          </div>
+        </div>
+        <div id="cert-a4-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/volunteer.js"></script>
+</body>
+</html>
