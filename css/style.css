@@ -1024,16 +1024,17 @@ button {
 
 .a4-header-stamped {
   position: relative;
+  padding-inline: 5.2rem;
 }
 
 .header-org-seal {
   position: absolute;
-  right: 0.25rem;
-  top: 0;
-  max-height: 76px;
-  max-width: 76px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+  max-height: 68px;
+  max-width: 68px;
   opacity: 0.92;
-  transform: rotate(-4deg);
 }
 
 .seal-controls {
