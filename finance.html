@@ -140,24 +140,39 @@
 
           <div id="receipt-preview-area" class="hidden stack-sm">
             <div class="row-between no-print">
-              <h3 style="margin:0; font-family:var(--font-serif);">A4 正式收據預覽（已套用單位電子印章）</h3>
-              <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">列印／另存 A4 PDF</button>
+              <div class="row-wrap">
+                <h3 style="margin:0; font-family:var(--font-serif);">正式收據預覽</h3>
+                <span class="tag tag-warm">紙張規格：A5 橫向（210 × 148 mm）</span>
+              </div>
+              <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">列印／另存 A5 橫向 PDF</button>
             </div>
-            <div class="seal-controls no-print" aria-label="正式收據用印設定">
-              <strong>用印選配：</strong>
-              <label><input type="checkbox" id="rc-seal-org" checked> 協會印章</label>
-              <select id="rc-seal-org-type" class="select" style="width:auto; min-height:36px; padding:0.25rem 0.6rem; font-size:0.86rem;">
-                <option value="receipt">帕促會收據章（橢圓）</option>
-                <option value="officialEmblem">帕促會正式大圖記</option>
-                <option value="orgSquare">帕促會方章</option>
-              </select>
-              <label><input type="checkbox" id="rc-seal-chair" checked> 理事長</label>
-              <select id="rc-seal-chair-type" class="select" style="width:auto; min-height:36px; padding:0.25rem 0.6rem; font-size:0.86rem;">
-                <option value="chairSign">理事長劉正玄（簽名章）</option>
-                <option value="chairSquare">劉正玄印（小方章）</option>
-              </select>
-              <label><input type="checkbox" id="rc-seal-acct" checked> 會計／出納（蕭秀定）</label>
-              <label><input type="checkbox" id="rc-seal-handler" checked> 經辦（王嬌娥）</label>
+            <div class="seal-settings-panel no-print" aria-label="正式收據用印設定選項">
+              <div class="row-between">
+                <strong style="color:var(--forest-900);">用印設定選項（正式收據・A5 橫向）</strong>
+                <div class="row-wrap">
+                  <button type="button" id="btn-rc-seal-default" class="btn btn-outline btn-sm">套用預設全蓋章</button>
+                  <button type="button" id="btn-rc-seal-clear" class="btn btn-soft btn-sm">全部不蓋章（空白手簽）</button>
+                  <button type="button" id="btn-rc-seal-save" class="btn btn-primary btn-sm">記住此用印設定</button>
+                </div>
+              </div>
+              <div class="seal-settings-grid">
+                <div class="field">
+                  <label for="rc-seal-chair">理事長欄位</label>
+                  <select id="rc-seal-chair" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="rc-seal-acct">會計／出納欄位</label>
+                  <select id="rc-seal-acct" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="rc-seal-handler">經辦欄位</label>
+                  <select id="rc-seal-handler" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="rc-seal-org">協會收據章／圖記欄位</label>
+                  <select id="rc-seal-org" class="select"></select>
+                </div>
+              </div>
             </div>
             <div id="receipt-a4-mount"></div>
           </div>
@@ -167,7 +182,10 @@
         <div id="panel-voucher" class="hidden stack-md">
           <div class="grid-2" style="align-items:start;">
             <article class="card no-print stack-sm">
-              <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">支出憑證黏存單填寫</h2>
+              <div class="row-between">
+                <h2 style="margin:0; font-family:var(--font-serif); color:var(--forest-900);">支出憑證黏存單填寫</h2>
+                <span class="tag">A4 直立（210 × 297 mm）</span>
+              </div>
               <p class="muted" style="margin:0; font-size:0.9rem;">請確認發票抬頭為「社團法人台灣帕金森病友權益促進會」，統一編號 <strong class="mono">85202581</strong>。</p>
               <form id="voucher-form" class="form-grid">
                 <div class="field">
@@ -205,18 +223,42 @@
                   <input id="vc-file" type="file" accept="image/*" class="input">
                 </div>
                 <div class="field field-full">
-                  <div class="seal-controls" aria-label="支出憑證黏存單用印設定">
-                    <strong>核章選配：</strong>
-                    <label><input type="checkbox" id="vc-seal-org" checked> 帕促會方章</label>
-                    <label><input type="checkbox" id="vc-seal-handler" checked> 經手人（經辦王嬌娥）</label>
-                    <label><input type="checkbox" id="vc-seal-verify" checked> 驗收／審核（王嬌娥印）</label>
-                    <label><input type="checkbox" id="vc-seal-acct" checked> 會計／財務（蕭秀定）</label>
-                    <label><input type="checkbox" id="vc-seal-chair" checked> 理事長（劉正玄印）</label>
+                  <div class="seal-settings-panel" aria-label="支出憑證黏存單用印設定選項">
+                    <div class="row-between">
+                      <strong style="color:var(--forest-900);">用印設定選項（支出憑證・A4 直立）</strong>
+                      <div class="row-wrap">
+                        <button type="button" id="btn-vc-seal-default" class="btn btn-outline btn-sm">套用預設全蓋章</button>
+                        <button type="button" id="btn-vc-seal-clear" class="btn btn-soft btn-sm">全部不蓋章</button>
+                        <button type="button" id="btn-vc-seal-save" class="btn btn-primary btn-sm">記住設定</button>
+                      </div>
+                    </div>
+                    <div class="seal-settings-grid">
+                      <div class="field">
+                        <label for="vc-seal-org">單位印章（右上角）</label>
+                        <select id="vc-seal-org" class="select"></select>
+                      </div>
+                      <div class="field">
+                        <label for="vc-seal-handler">經手人欄位</label>
+                        <select id="vc-seal-handler" class="select"></select>
+                      </div>
+                      <div class="field">
+                        <label for="vc-seal-verify">驗收／審核欄位</label>
+                        <select id="vc-seal-verify" class="select"></select>
+                      </div>
+                      <div class="field">
+                        <label for="vc-seal-acct">會計／財務欄位</label>
+                        <select id="vc-seal-acct" class="select"></select>
+                      </div>
+                      <div class="field">
+                        <label for="vc-seal-chair">理事長核准欄位</label>
+                        <select id="vc-seal-chair" class="select"></select>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="field field-full row-wrap">
                   <button type="submit" class="btn btn-primary">送出請款並更新黏存單</button>
-                  <button type="button" id="btn-print-voucher" class="btn btn-outline">列印／另存 A4 PDF</button>
+                  <button type="button" id="btn-print-voucher" class="btn btn-accent">列印／另存 A4 直立 PDF</button>
                 </div>
               </form>
             </article>
