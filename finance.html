@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>捐款回報與電子憑證平台｜社團法人台灣帕金森病友權益促進會 (TPDA)</title>
-  <meta name="description" content="社團法人台灣帕金森病友權益促進會線上捐款回報、個人電子收據查詢與 A4 列印、志工支出憑證黏存單產生器與管理員核帳後台。">
+  <meta name="description" content="社團法人台灣帕金森病友權益促進會線上捐款回報、A5 橫向正式電子收據下載列印、A4 直立支出憑證黏存單產生器與管理員核帳後台。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -144,7 +144,10 @@
                 <h3 style="margin:0; font-family:var(--font-serif);">正式收據預覽</h3>
                 <span class="tag tag-warm">紙張規格：A5 橫向（210 × 148 mm）</span>
               </div>
-              <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">列印／另存 A5 橫向 PDF</button>
+              <div class="row-wrap">
+                <button type="button" id="btn-pdf-receipt" class="btn btn-accent btn-sm">下載 A5 橫向 PDF</button>
+                <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">列印 A5 橫向</button>
+              </div>
             </div>
             <div class="seal-settings-panel no-print" aria-label="正式收據用印設定選項">
               <div class="row-between">
@@ -174,7 +177,9 @@
                 </div>
               </div>
             </div>
-            <div id="receipt-a4-mount"></div>
+            <div class="paper-scroll-wrap">
+              <div id="receipt-a4-mount"></div>
+            </div>
           </div>
         </div>
 
@@ -258,12 +263,13 @@
                 </div>
                 <div class="field field-full row-wrap">
                   <button type="submit" class="btn btn-primary">送出請款並更新黏存單</button>
-                  <button type="button" id="btn-print-voucher" class="btn btn-accent">列印／另存 A4 直立 PDF</button>
+                  <button type="button" id="btn-pdf-voucher" class="btn btn-accent">下載 A4 直立 PDF</button>
+                  <button type="button" id="btn-print-voucher" class="btn btn-outline">列印 A4 直立</button>
                 </div>
               </form>
             </article>
 
-            <div>
+            <div class="paper-scroll-wrap">
               <div id="voucher-a4-mount"></div>
             </div>
           </div>
@@ -310,10 +316,11 @@
   <div id="site-footer-mount"></div>
 
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
-  <script src="js/config.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/finance.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="js/config.js?v=20261226a"></script>
+  <script src="js/data.js?v=20261226a"></script>
+  <script src="js/api.js?v=20261226a"></script>
+  <script src="js/ui.js?v=20261226a"></script>
+  <script src="js/finance.js?v=20261226a"></script>
 </body>
 </html>

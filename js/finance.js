@@ -130,6 +130,13 @@
     return `<img class="${cls}" src="${UI.escapeHtml(seals[sealKey])}" alt="${UI.escapeHtml(meta?.label || '單位電子印章')}">`;
   }
 
+  function formatRocDate(isoDate) {
+    const parts = String(isoDate || '').split('-');
+    if (parts.length !== 3) return isoDate || '';
+    const y = Number(parts[0]) - 1911;
+    return `中華民國 ${y} 年 ${Number(parts[1])} 月 ${Number(parts[2])} 日`;
+  }
+
   function printWithPageSetup(mode) {
     let styleEl = document.getElementById('tpda-dynamic-page-style');
     if (!styleEl) {
@@ -140,10 +147,10 @@
 
     document.body.classList.remove('print-receipt', 'print-voucher');
     if (mode === 'receipt') {
-      styleEl.textContent = '@page { size: A5 landscape; margin: 8mm; }';
+      styleEl.textContent = '@page { size: 210mm 148mm; margin: 0; }';
       document.body.classList.add('print-receipt');
     } else {
-      styleEl.textContent = '@page { size: A4 portrait; margin: 10mm; }';
+      styleEl.textContent = '@page { size: 210mm 297mm; margin: 0; }';
       document.body.classList.add('print-voucher');
     }
 
@@ -153,6 +160,47 @@
     };
     window.addEventListener('afterprint', cleanup);
     window.print();
+  }
+
+  async function downloadPdf(mode) {
+    const isReceipt = mode === 'receipt';
+    const target = isReceipt
+      ? document.querySelector('#receipt-a4-mount .a5-landscape-paper')
+      : document.querySelector('#voucher-a4-mount .a4-portrait-paper');
+    if (!target) {
+      UI.toast('請先開啟預覽畫面再下載 PDF');
+      return;
+    }
+    if (typeof window.html2pdf === 'undefined') {
+      UI.toast('正在改用瀏覽器列印視窗另存 PDF…');
+      printWithPageSetup(mode);
+      return;
+    }
+
+    const filename = isReceipt
+      ? `TPDA_正式收據_${currentReceipt?.id || 'A5橫向'}_A5橫向.pdf`
+      : `TPDA_支出憑證黏存單_${document.getElementById('vc-date')?.value || 'A4直立'}_A4直立.pdf`;
+
+    UI.toast(isReceipt ? '正在產生 A5 橫向 PDF（210×148mm）…' : '正在產生 A4 直立 PDF（210×297mm）…');
+    try {
+      await window
+        .html2pdf()
+        .set({
+          margin: isReceipt ? 0 : 6,
+          filename,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: isReceipt
+            ? { unit: 'mm', format: [210, 148], orientation: 'landscape' }
+            : { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        })
+        .from(target)
+        .save();
+      UI.toast(`已下載 ${filename}`);
+    } catch {
+      UI.toast('PDF 產生失敗，已改開啟列印視窗讓您另存 PDF');
+      printWithPageSetup(mode);
+    }
   }
 
   function switchTab(tabId) {
@@ -175,24 +223,30 @@
     return `
       <div class="a5-landscape-paper">
         <div>
-          <div class="a4-header">
-            <h2>${UI.escapeHtml(org.name)}</h2>
-            <p><strong>正 式 收 據</strong>（捐款／會費專用・A5 橫式）</p>
-            <p>立案字號：${UI.escapeHtml(org.registrationNo)}｜統一編號：${UI.escapeHtml(org.taxId)}｜電話：${UI.escapeHtml(org.phone || '(02) 2987-8474')}｜${UI.escapeHtml(org.address)}</p>
+          <div class="a5-top-bar">
+            <div class="a5-top-meta">
+              <div>立案字號：${UI.escapeHtml(org.registrationNo)}</div>
+              <div>統一編號：<strong class="mono">${UI.escapeHtml(org.taxId)}</strong></div>
+            </div>
+            <div class="a5-top-center">
+              <h2>${UI.escapeHtml(org.name)}</h2>
+              <div class="a5-doc-subtitle">正 式 收 據</div>
+            </div>
+            <div class="a5-top-meta is-right">
+              <div>收據編號：<strong class="mono">${UI.escapeHtml(d.id)}</strong></div>
+              <div>${UI.escapeHtml(formatRocDate(d.date))}</div>
+            </div>
           </div>
-          <div class="row-between" style="font-family:var(--font-sans); font-size:0.86rem; margin-bottom:0.35rem;">
-            <span>收據編號：<strong class="mono">${UI.escapeHtml(d.id)}</strong></span>
-            <span>開立日期：${UI.escapeHtml(d.date)}</span>
-          </div>
+
           <table class="a4-table">
             <tr>
               <th>茲收到（抬頭）</th>
-              <td>${UI.escapeHtml(d.title || d.name)}</td>
+              <td><strong>${UI.escapeHtml(d.title || d.name)}</strong></td>
               <th>身分證／統編</th>
               <td class="mono">${UI.escapeHtml(d.taxId ? UI.maskId(d.taxId) : '未填寫')}</td>
             </tr>
             <tr>
-              <th>款項用途</th>
+              <th>款項類別</th>
               <td>${UI.escapeHtml(d.category)}</td>
               <th>匯款後五碼</th>
               <td class="mono">${UI.escapeHtml(d.lastFive || '—')}</td>
@@ -204,28 +258,37 @@
                 （${UI.escapeHtml(UI.formatCurrency(d.amount))}）
               </td>
             </tr>
+            <tr>
+              <th>抵稅與備註</th>
+              <td colspan="3" style="font-size:0.8rem;">
+                本收據依所得稅法規定開立，可供申報綜合所得稅列舉扣除使用。感謝您對帕金森病友權益與照護服務的溫暖支持！
+              </td>
+            </tr>
           </table>
-          <p style="font-family:var(--font-sans); font-size:0.8rem; margin:0.4rem 0 0;">
-            備註：本收據依規定開立，可供綜合所得稅申報列舉扣除使用。感謝您對帕金森病友權益與照護服務的支持！
-          </p>
         </div>
 
-        <div class="a4-seal-row">
-          <div class="seal-box">
-            <span class="seal-label">理事長</span>
-            <div class="seal-img-wrap">${renderSealByKey(sel.chair, '簽章')}</div>
+        <div>
+          <div class="a4-seal-row">
+            <div class="seal-box">
+              <span class="seal-label">理事長</span>
+              <div class="seal-img-wrap">${renderSealByKey(sel.chair, '簽章')}</div>
+            </div>
+            <div class="seal-box">
+              <span class="seal-label">會計／出納</span>
+              <div class="seal-img-wrap">${renderSealByKey(sel.acct, '簽章')}</div>
+            </div>
+            <div class="seal-box">
+              <span class="seal-label">經辦</span>
+              <div class="seal-img-wrap">${renderSealByKey(sel.handler, '簽章')}</div>
+            </div>
+            <div class="seal-box">
+              <span class="seal-label">協會收據章／圖記</span>
+              <div class="seal-img-wrap">${renderSealByKey(sel.org, '用印處')}</div>
+            </div>
           </div>
-          <div class="seal-box">
-            <span class="seal-label">會計／出納</span>
-            <div class="seal-img-wrap">${renderSealByKey(sel.acct, '簽章')}</div>
-          </div>
-          <div class="seal-box">
-            <span class="seal-label">經辦</span>
-            <div class="seal-img-wrap">${renderSealByKey(sel.handler, '簽章')}</div>
-          </div>
-          <div class="seal-box">
-            <span class="seal-label">協會收據章／圖記</span>
-            <div class="seal-img-wrap">${renderSealByKey(sel.org, '用印處')}</div>
+          <div class="a5-footer-line">
+            <span>會址：${UI.escapeHtml(org.address)}</span>
+            <span>電話：${UI.escapeHtml(org.phone || '(02) 2987-8474')}｜官網：${UI.escapeHtml(org.domain)}</span>
           </div>
         </div>
       </div>
@@ -509,7 +572,10 @@
       renderReceiptsTable(donations);
     });
 
-    // Receipt A5 landscape print & seal settings
+    // Receipt A5 landscape print, PDF download & seal settings
+    document.getElementById('btn-pdf-receipt')?.addEventListener('click', () =>
+      downloadPdf('receipt')
+    );
     document.getElementById('btn-print-receipt')?.addEventListener('click', () =>
       printWithPageSetup('receipt')
     );
@@ -606,6 +672,9 @@
       UI.toast('支出憑證黏存單已送出並可列印 A4 直立存查！');
     });
 
+    document.getElementById('btn-pdf-voucher')?.addEventListener('click', () =>
+      downloadPdf('voucher')
+    );
     document.getElementById('btn-print-voucher')?.addEventListener('click', () =>
       printWithPageSetup('voucher')
     );
