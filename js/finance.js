@@ -187,10 +187,17 @@
       await window
         .html2pdf()
         .set({
-          margin: isReceipt ? 0 : 6,
+          margin: isReceipt ? [5, 5, 5, 5] : [6, 6, 6, 6],
           filename,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            scrollX: 0,
+            scrollY: 0,
+          },
+          pagebreak: { mode: ['avoid-all'] },
           jsPDF: isReceipt
             ? { unit: 'mm', format: [210, 148], orientation: 'landscape' }
             : { unit: 'mm', format: 'a4', orientation: 'portrait' },
@@ -224,19 +231,17 @@
     return `
       <div class="a5-landscape-paper">
         <div>
-          <div class="a5-top-bar">
-            <div class="a5-top-meta">
-              <div>立案字號：${UI.escapeHtml(org.registrationNo)}</div>
-              <div>統一編號：<strong class="mono">${UI.escapeHtml(org.taxId)}</strong></div>
-            </div>
-            <div class="a5-top-center">
-              <h2>${UI.escapeHtml(org.name)}</h2>
-              <div class="a5-doc-subtitle">正 式 收 據</div>
-            </div>
-            <div class="a5-top-meta is-right">
-              <div>收據編號：<strong class="mono">${UI.escapeHtml(d.id)}</strong></div>
-              <div>${UI.escapeHtml(formatRocDate(d.date))}</div>
-            </div>
+          <div class="a5-header-clean">
+            <h2>${UI.escapeHtml(org.name)}</h2>
+            <div class="a5-doc-subtitle">正 式 收 據</div>
+            <p class="a5-org-meta">
+              立案字號：${UI.escapeHtml(org.registrationNo)} ｜ 統一編號：<strong class="mono">${UI.escapeHtml(org.taxId)}</strong> ｜ 愛心碼：<strong class="mono">${UI.escapeHtml(org.loveCode)}</strong>
+            </p>
+          </div>
+
+          <div class="a5-meta-bar" style="margin-top:6px;">
+            <span>收據編號：<strong class="mono">${UI.escapeHtml(d.id)}</strong></span>
+            <span>開立日期：<strong>${UI.escapeHtml(formatRocDate(d.date))}</strong></span>
           </div>
 
           <table class="a4-table">
@@ -255,13 +260,13 @@
             <tr>
               <th>新台幣金額</th>
               <td colspan="3">
-                <strong style="font-size:1.05rem;">${UI.escapeHtml(UI.toChineseAmount(d.amount))}</strong>
-                （${UI.escapeHtml(UI.formatCurrency(d.amount))}）
+                <strong style="font-size:15px; color:#b92b27;">${UI.escapeHtml(UI.toChineseAmount(d.amount))}</strong>
+                （<strong>${UI.escapeHtml(UI.formatCurrency(d.amount))}</strong>）
               </td>
             </tr>
             <tr>
               <th>抵稅與備註</th>
-              <td colspan="3" style="font-size:0.8rem;">
+              <td colspan="3" style="font-size:11.5px;">
                 本收據依所得稅法規定開立，可供申報綜合所得稅列舉扣除使用。感謝您對帕金森病友權益與照護服務的溫暖支持！
               </td>
             </tr>
@@ -289,7 +294,7 @@
           </div>
           <div class="a5-footer-line">
             <span>會址：${UI.escapeHtml(org.address)}</span>
-            <span>電話：${UI.escapeHtml(org.phone || '(02) 2987-8474')}｜官網：${UI.escapeHtml(org.domain)}</span>
+            <span>電話：${UI.escapeHtml(org.phone || '(02) 2987-8474')} ｜ 官網：${UI.escapeHtml(org.domain)}</span>
           </div>
         </div>
       </div>
