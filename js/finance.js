@@ -8,7 +8,7 @@
   const API = window.TPDA_API;
   const org = cfg.org;
 
-  const SEAL_PREFS_KEY = 'tpda_seal_prefs_v2';
+  const SEAL_PREFS_KEY = 'tpda_seal_prefs_v3';
 
   const SEAL_CATALOG = [
     { key: 'none', label: '不蓋章（留白手簽）', variant: '' },
@@ -19,14 +19,14 @@
     { key: 'chairSquare', label: '劉正玄印（白文朱底小方章）', variant: 'seal-img-square' },
     { key: 'handlerWang', label: '經辦 王嬌娥（紅框長條職章）', variant: 'seal-img-tall' },
     { key: 'wangSquare', label: '王嬌娥印（白文朱底小方章）', variant: 'seal-img-square' },
-    { key: 'accountantHsiao', label: '蕭秀定（朱文方章）', variant: 'seal-img-square' },
     { key: 'hsiaoSquare', label: '蕭秀定印（白文朱底小方章）', variant: 'seal-img-square' },
+    { key: 'accountantHsiao', label: '蕭秀定（朱文方章）', variant: 'seal-img-square' },
   ];
 
   const DEFAULT_SEAL_PREFS = {
     receipt: {
       chair: 'chairSign',
-      acct: 'accountantHsiao',
+      acct: 'hsiaoSquare',
       handler: 'handlerWang',
       org: 'receipt',
     },
@@ -34,7 +34,7 @@
       org: 'orgSquare',
       handler: 'handlerWang',
       verify: 'wangSquare',
-      acct: 'accountantHsiao',
+      acct: 'hsiaoSquare',
       chair: 'chairSquare',
     },
   };
