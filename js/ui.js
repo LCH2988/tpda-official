@@ -253,6 +253,7 @@
               <h3 class="footer-title">愛心支持與聯絡</h3>
               <ul class="footer-list">
                 <li>官方網站：${escapeHtml(o.domain)}</li>
+                <li>聯絡電話：<a href="tel:0229878474">${escapeHtml(o.phone || '(02) 2987-8474')}</a></li>
                 <li>聯絡信箱：<a href="mailto:${escapeHtml(o.email)}">${escapeHtml(o.email)}</a></li>
                 <li>匯款銀行：${escapeHtml(o.bank.bankName)}（代碼 ${escapeHtml(o.bank.bankCode)}）</li>
                 <li>匯款帳號：<span class="mono">${escapeHtml(o.bank.account)}</span></li>

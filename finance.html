@@ -140,8 +140,24 @@
 
           <div id="receipt-preview-area" class="hidden stack-sm">
             <div class="row-between no-print">
-              <h3 style="margin:0; font-family:var(--font-serif);">A4 正式收據預覽</h3>
+              <h3 style="margin:0; font-family:var(--font-serif);">A4 正式收據預覽（已套用單位電子印章）</h3>
               <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">列印／另存 A4 PDF</button>
+            </div>
+            <div class="seal-controls no-print" aria-label="正式收據用印設定">
+              <strong>用印選配：</strong>
+              <label><input type="checkbox" id="rc-seal-org" checked> 協會印章</label>
+              <select id="rc-seal-org-type" class="select" style="width:auto; min-height:36px; padding:0.25rem 0.6rem; font-size:0.86rem;">
+                <option value="receipt">帕促會收據章（橢圓）</option>
+                <option value="officialEmblem">帕促會正式大圖記</option>
+                <option value="orgSquare">帕促會方章</option>
+              </select>
+              <label><input type="checkbox" id="rc-seal-chair" checked> 理事長</label>
+              <select id="rc-seal-chair-type" class="select" style="width:auto; min-height:36px; padding:0.25rem 0.6rem; font-size:0.86rem;">
+                <option value="chairSign">理事長劉正玄（簽名章）</option>
+                <option value="chairSquare">劉正玄印（小方章）</option>
+              </select>
+              <label><input type="checkbox" id="rc-seal-acct" checked> 會計／出納（蕭秀定）</label>
+              <label><input type="checkbox" id="rc-seal-handler" checked> 經辦（王嬌娥）</label>
             </div>
             <div id="receipt-a4-mount"></div>
           </div>
@@ -156,7 +172,7 @@
               <form id="voucher-form" class="form-grid">
                 <div class="field">
                   <label for="vc-applicant">申請人（經手人）*</label>
-                  <input id="vc-applicant" type="text" class="input" required placeholder="請輸入姓名">
+                  <input id="vc-applicant" type="text" class="input" required value="王嬌娥" placeholder="請輸入姓名">
                 </div>
                 <div class="field">
                   <label for="vc-date">憑證日期 *</label>
@@ -187,6 +203,16 @@
                 <div class="field field-full">
                   <label for="vc-file">上傳發票或收據照片（將自動嵌入右側黏存區）</label>
                   <input id="vc-file" type="file" accept="image/*" class="input">
+                </div>
+                <div class="field field-full">
+                  <div class="seal-controls" aria-label="支出憑證黏存單用印設定">
+                    <strong>核章選配：</strong>
+                    <label><input type="checkbox" id="vc-seal-org" checked> 帕促會方章</label>
+                    <label><input type="checkbox" id="vc-seal-handler" checked> 經手人（經辦王嬌娥）</label>
+                    <label><input type="checkbox" id="vc-seal-verify" checked> 驗收／審核（王嬌娥印）</label>
+                    <label><input type="checkbox" id="vc-seal-acct" checked> 會計／財務（蕭秀定）</label>
+                    <label><input type="checkbox" id="vc-seal-chair" checked> 理事長（劉正玄印）</label>
+                  </div>
                 </div>
                 <div class="field field-full row-wrap">
                   <button type="submit" class="btn btn-primary">送出請款並更新黏存單</button>

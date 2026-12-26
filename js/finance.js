@@ -58,13 +58,36 @@
     if (tabId === 'admin') renderAdminTable();
   }
 
+  let currentReceipt = null;
+
+  function renderSealImage(src, alt, variantClass) {
+    return `<img class="seal-img ${variantClass}" src="${UI.escapeHtml(src)}" alt="${UI.escapeHtml(alt)}">`;
+  }
+
   function buildReceiptHtml(d) {
+    const s = org.seals || {};
+    const useOrg = document.getElementById('rc-seal-org')?.checked ?? true;
+    const orgType = document.getElementById('rc-seal-org-type')?.value || 'receipt';
+    const useChair = document.getElementById('rc-seal-chair')?.checked ?? true;
+    const chairType = document.getElementById('rc-seal-chair-type')?.value || 'chairSign';
+    const useAcct = document.getElementById('rc-seal-acct')?.checked ?? true;
+    const useHandler = document.getElementById('rc-seal-handler')?.checked ?? true;
+
+    const orgImgClass =
+      orgType === 'officialEmblem'
+        ? 'seal-img-emblem'
+        : orgType === 'orgSquare'
+          ? 'seal-img-square'
+          : 'seal-img-receipt';
+    const chairImgClass = chairType === 'chairSquare' ? 'seal-img-square' : 'seal-img-sign';
+
     return `
       <div class="a4-paper">
         <div class="a4-header">
           <h2>${UI.escapeHtml(org.name)}</h2>
           <p><strong>正 式 收 據</strong>（捐款／會費專用）</p>
-          <p>立案字號：${UI.escapeHtml(org.registrationNo)}｜統一編號：${UI.escapeHtml(org.taxId)}｜會址：${UI.escapeHtml(org.address)}</p>
+          <p>立案字號：${UI.escapeHtml(org.registrationNo)}｜統一編號：${UI.escapeHtml(org.taxId)}｜電話：${UI.escapeHtml(org.phone || '(02) 2987-8474')}</p>
+          <p>會址：${UI.escapeHtml(org.address)}</p>
         </div>
         <div class="row-between" style="font-family:var(--font-sans); font-size:0.9rem; margin-bottom:0.5rem;">
           <span>收據編號：<strong class="mono">${UI.escapeHtml(d.id)}</strong></span>
@@ -95,12 +118,39 @@
           備註：本收據依規定開立，可供綜合所得稅申報列舉扣除使用。感謝您對帕金森病友權益與照護服務的溫暖支持！
         </p>
         <div class="a4-seal-row">
-          <div class="seal-box"><span>理事長</span><span class="seal-stamp">理事長簽章</span></div>
-          <div class="seal-box"><span>會計／出納</span><span class="seal-stamp">財務核對章</span></div>
-          <div class="seal-box"><span>協會圖記</span><span class="seal-stamp">台灣帕金森促進會</span></div>
+          <div class="seal-box">
+            <span class="seal-label">理事長</span>
+            <div class="seal-img-wrap">
+              ${useChair && s[chairType] ? renderSealImage(s[chairType], '理事長劉正玄印章', chairImgClass) : '<span class="muted">簽章</span>'}
+            </div>
+          </div>
+          <div class="seal-box">
+            <span class="seal-label">會計／出納</span>
+            <div class="seal-img-wrap">
+              ${useAcct && s.accountantHsiao ? renderSealImage(s.accountantHsiao, '會計出納蕭秀定印章', 'seal-img-square') : '<span class="muted">簽章</span>'}
+            </div>
+          </div>
+          <div class="seal-box">
+            <span class="seal-label">經辦</span>
+            <div class="seal-img-wrap">
+              ${useHandler && s.handlerWang ? renderSealImage(s.handlerWang, '經辦王嬌娥職章', 'seal-img-tall') : '<span class="muted">簽章</span>'}
+            </div>
+          </div>
+          <div class="seal-box">
+            <span class="seal-label">協會收據章／圖記</span>
+            <div class="seal-img-wrap">
+              ${useOrg && s[orgType] ? renderSealImage(s[orgType], '台灣帕金森病友權益促進會印章', orgImgClass) : '<span class="muted">用印處</span>'}
+            </div>
+          </div>
         </div>
       </div>
     `;
+  }
+
+  function refreshCurrentReceipt() {
+    if (!currentReceipt) return;
+    const mount = document.getElementById('receipt-a4-mount');
+    if (mount) mount.innerHTML = buildReceiptHtml(currentReceipt);
   }
 
   function renderReceiptsTable(list) {
@@ -136,9 +186,9 @@
       btn.addEventListener('click', () => {
         const rec = donations.find((x) => x.id === btn.getAttribute('data-open-receipt'));
         if (!rec) return;
+        currentReceipt = rec;
         const wrap = document.getElementById('receipt-preview-area');
-        const mount = document.getElementById('receipt-a4-mount');
-        mount.innerHTML = buildReceiptHtml(rec);
+        refreshCurrentReceipt();
         wrap.classList.remove('hidden');
         wrap.scrollIntoView({ behavior: 'smooth' });
       });
@@ -148,6 +198,7 @@
   function renderVoucherPreview() {
     const mount = document.getElementById('voucher-a4-mount');
     if (!mount) return;
+    const s = org.seals || {};
     const applicant = document.getElementById('vc-applicant')?.value.trim() || '（待填寫）';
     const date = document.getElementById('vc-date')?.value || new Date().toISOString().slice(0, 10);
     const category = document.getElementById('vc-category')?.value || '5101 活動場地與茶水費';
@@ -155,12 +206,19 @@
     const item = document.getElementById('vc-item')?.value.trim() || '（請填寫支出用途說明）';
     const bank = document.getElementById('vc-bank')?.value.trim() || '現金／待補充';
 
+    const useOrg = document.getElementById('vc-seal-org')?.checked ?? true;
+    const useHandler = document.getElementById('vc-seal-handler')?.checked ?? true;
+    const useVerify = document.getElementById('vc-seal-verify')?.checked ?? true;
+    const useAcct = document.getElementById('vc-seal-acct')?.checked ?? true;
+    const useChair = document.getElementById('vc-seal-chair')?.checked ?? true;
+
     mount.innerHTML = `
       <div class="a4-paper">
-        <div class="a4-header">
+        <div class="a4-header a4-header-stamped">
           <h2>${UI.escapeHtml(org.name)}</h2>
           <p><strong>支 出 憑 證 黏 存 單</strong></p>
-          <p>統一編號：${UI.escapeHtml(org.taxId)}｜製表日期：${UI.escapeHtml(date)}</p>
+          <p>統一編號：${UI.escapeHtml(org.taxId)}｜電話：${UI.escapeHtml(org.phone || '(02) 2987-8474')}｜製表日期：${UI.escapeHtml(date)}</p>
+          ${useOrg && s.orgSquare ? `<img class="seal-img header-org-seal" src="${UI.escapeHtml(s.orgSquare)}" alt="台灣帕金森病友權益促進會方章">` : ''}
         </div>
         <table class="a4-table">
           <tr>
@@ -184,11 +242,31 @@
             <td colspan="3" class="mono">${UI.escapeHtml(bank)}</td>
           </tr>
         </table>
-        <div class="a4-seal-row" style="grid-template-columns:repeat(4,1fr); margin-top:1rem;">
-          <div class="seal-box"><span>經手人</span><span>${UI.escapeHtml(applicant)}</span></div>
-          <div class="seal-box"><span>驗收／審核</span><span class="muted">簽章</span></div>
-          <div class="seal-box"><span>會計／財務</span><span class="muted">簽章</span></div>
-          <div class="seal-box"><span>理事長</span><span class="muted">核准</span></div>
+        <div class="a4-seal-row" style="margin-top:1rem;">
+          <div class="seal-box">
+            <span class="seal-label">經手人</span>
+            <div class="seal-img-wrap">
+              ${useHandler && s.handlerWang ? renderSealImage(s.handlerWang, '經辦王嬌娥職章', 'seal-img-tall') : `<span>${UI.escapeHtml(applicant)}</span>`}
+            </div>
+          </div>
+          <div class="seal-box">
+            <span class="seal-label">驗收／審核</span>
+            <div class="seal-img-wrap">
+              ${useVerify && s.wangSquare ? renderSealImage(s.wangSquare, '王嬌娥印', 'seal-img-square') : '<span class="muted">簽章</span>'}
+            </div>
+          </div>
+          <div class="seal-box">
+            <span class="seal-label">會計／財務</span>
+            <div class="seal-img-wrap">
+              ${useAcct && s.accountantHsiao ? renderSealImage(s.accountantHsiao, '蕭秀定印章', 'seal-img-square') : '<span class="muted">簽章</span>'}
+            </div>
+          </div>
+          <div class="seal-box">
+            <span class="seal-label">理事長核准</span>
+            <div class="seal-img-wrap">
+              ${useChair && s.chairSquare ? renderSealImage(s.chairSquare, '劉正玄印', 'seal-img-square') : '<span class="muted">核准</span>'}
+            </div>
+          </div>
         </div>
         <div class="voucher-paste-zone">
           ${
@@ -353,10 +431,28 @@
 
     document.getElementById('btn-print-receipt')?.addEventListener('click', () => window.print());
 
+    // Receipt seal live toggles
+    [
+      'rc-seal-org',
+      'rc-seal-org-type',
+      'rc-seal-chair',
+      'rc-seal-chair-type',
+      'rc-seal-acct',
+      'rc-seal-handler',
+    ].forEach((id) => {
+      document.getElementById(id)?.addEventListener('change', refreshCurrentReceipt);
+    });
+
     // Voucher live preview & upload
     ['vc-applicant', 'vc-date', 'vc-category', 'vc-amount', 'vc-item', 'vc-bank'].forEach((id) => {
       document.getElementById(id)?.addEventListener('input', renderVoucherPreview);
     });
+
+    ['vc-seal-org', 'vc-seal-handler', 'vc-seal-verify', 'vc-seal-acct', 'vc-seal-chair'].forEach(
+      (id) => {
+        document.getElementById(id)?.addEventListener('change', renderVoucherPreview);
+      }
+    );
 
     document.getElementById('vc-file')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];

@@ -955,21 +955,105 @@ button {
 
 .a4-seal-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.35rem;
   text-align: center;
   font-family: var(--font-sans);
 }
 
 .seal-box {
   border: 1px dashed #666;
-  padding: 0.75rem 0.5rem;
-  min-height: 74px;
+  padding: 0.55rem 0.45rem;
+  min-height: 106px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
+  gap: 0.35rem;
+}
+
+.seal-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.seal-img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 66px;
+}
+
+.seal-img {
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.seal-img-square {
+  max-height: 62px;
+  max-width: 62px;
+}
+
+.seal-img-sign {
+  max-height: 44px;
+  max-width: 138px;
+}
+
+.seal-img-tall {
+  max-height: 68px;
+  max-width: 38px;
+}
+
+.seal-img-receipt {
+  max-height: 82px;
+  max-width: 122px;
+}
+
+.seal-img-emblem {
+  max-height: 86px;
+  max-width: 68px;
+}
+
+.a4-header-stamped {
+  position: relative;
+}
+
+.header-org-seal {
+  position: absolute;
+  right: 0.25rem;
+  top: 0;
+  max-height: 76px;
+  max-width: 76px;
+  opacity: 0.92;
+  transform: rotate(-4deg);
+}
+
+.seal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-sand);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.seal-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .seal-stamp {

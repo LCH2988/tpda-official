@@ -14,6 +14,7 @@ window.TPDA_CONFIG = Object.freeze({
     registrationNo: '台內團字第 1080027359 號',
     volunteerPermitNo: '中市衛企字第 1150022440 號',
     address: '新北市三重區中正北路 518 號 8 樓',
+    phone: '(02) 2987-8474',
     email: 'tpda20190121@gmail.com',
     bank: {
       bankName: '第一銀行 三重埔分行',
@@ -25,6 +26,16 @@ window.TPDA_CONFIG = Object.freeze({
     fees: {
       entry: 500,
       annual: 1000,
+    },
+    seals: {
+      officialEmblem: 'assets/seals/seal-official-emblem.png',
+      orgSquare: 'assets/seals/seal-org-square.png',
+      receipt: 'assets/seals/seal-receipt.png',
+      chairSign: 'assets/seals/seal-chair-sign.png',
+      chairSquare: 'assets/seals/seal-chair-square.png',
+      handlerWang: 'assets/seals/seal-handler-wang.png',
+      wangSquare: 'assets/seals/seal-wang-square.png',
+      accountantHsiao: 'assets/seals/seal-accountant-hsiao.png',
     },
   },
   api: {
