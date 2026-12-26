@@ -36,6 +36,7 @@ window.TPDA_CONFIG = Object.freeze({
       handlerWang: 'assets/seals/seal-handler-wang.png',
       wangSquare: 'assets/seals/seal-wang-square.png',
       accountantHsiao: 'assets/seals/seal-accountant-hsiao.png',
+      hsiaoSquare: 'assets/seals/seal-hsiao-square.png',
     },
   },
   api: {

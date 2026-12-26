@@ -20,6 +20,7 @@
     { key: 'handlerWang', label: '經辦 王嬌娥（紅框長條職章）', variant: 'seal-img-tall' },
     { key: 'wangSquare', label: '王嬌娥印（白文朱底小方章）', variant: 'seal-img-square' },
     { key: 'accountantHsiao', label: '蕭秀定（朱文方章）', variant: 'seal-img-square' },
+    { key: 'hsiaoSquare', label: '蕭秀定印（白文朱底小方章）', variant: 'seal-img-square' },
   ];
 
   const DEFAULT_SEAL_PREFS = {
